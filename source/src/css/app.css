@@ -371,7 +371,7 @@ textarea,input[type=text],select{width:100%;background:var(--card);border:1px so
 .view{padding:0 28px 28px;max-width:none}
 .nx-home{gap:16px;padding:0 0 24px;max-width:none}
 .nx-hero{height:380px;min-height:340px;border-radius:0 0 18px 18px;border:0;border-bottom:1px solid #37516b;background:#06101d url('../assets/img/ui/hero-dash.webp') center 46%/cover no-repeat;box-shadow:0 16px 40px #0008}
-.nx-hero:before,.nx-hero:after{content:none}
+.nx-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(2,7,13,.88) 0%,rgba(2,7,13,.58) 34%,rgba(2,7,13,.04) 68%,rgba(2,7,13,.18) 100%),linear-gradient(0deg,rgba(2,7,13,.55),transparent 32%);z-index:0}.nx-hero:after{content:none}
 .nx-hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(2,7,13,.9) 0%,rgba(2,7,13,.64) 34%,rgba(2,7,13,.04) 68%,rgba(2,7,13,.2) 100%),linear-gradient(0deg,rgba(2,7,13,.6),transparent 32%)}
 .nx-moon,.nx-orbit,.nx-backpieces,.nx-king{display:none!important}
 .nx-hero-copy{left:5.5%;top:35px;width:430px;text-align:center;z-index:2}
