@@ -10,12 +10,10 @@ import {Puzzles,Academy,Analysis} from './views2.js';
 import {Friends,Profile,Settings,History} from './views3.js';
 import {Trainer,Vision,dueCount} from './views4.js';
 // Sidebar order per spec. `r` = route, `m` = highlighted for these routes too.
-const GROUPS=[['Play',[['home','Home','home'],['play','Play','chess'],['friends','Online','globe'],['tournaments','Tournaments','trophy']]],
- ['Learn',[['openings','Openings Coach','book'],['academy','Academy','academy'],['puzzles','Puzzles','puzzle'],['vision','Vision','eye'],['analysis','Analysis','analysis']]],
- ['You',[['history','History','hist'],['profile','Profile','profile'],['settings','Settings','settings']]]];
+const GROUPS=[['',[['home','Home','home'],['play','Play','chess'],['puzzles','Puzzles','puzzle'],['analysis','Analysis','analysis'],['academy','Academy','academy'],['history','History','hist'],['themes','Themes','settings'],['profile','Profile','profile'],['settings','Settings','settings']]]];
 const NAV=GROUPS.flatMap(g=>g[1]);
 const ALIAS={game:'play',ladder:'tournaments'};
-const ROUTES={openings:Trainer,vision:Vision,home:NexusHome,play:PlaySetup,game:GameRoute,ladder:Ladder,tournaments:Ladder,puzzles:Puzzles,academy:Academy,analysis:Analysis,friends:Friends,profile:Profile,settings:Settings,history:History};
+const ROUTES={openings:Trainer,vision:Vision,home:NexusHome,themes:Settings,play:PlaySetup,game:GameRoute,ladder:Ladder,tournaments:Ladder,puzzles:Puzzles,academy:Academy,analysis:Analysis,friends:Friends,profile:Profile,settings:Settings,history:History};
 let cleanup=null;
 const S=()=>store.get().settings;
 function applyTheme(){document.documentElement.dataset.theme=S().theme;$('#themeIcon').innerHTML=S().theme==='dark'?I.moon:I.sun;}
@@ -30,7 +28,10 @@ function route(){
   v.classList.toggle('wide',key==='game'||key==='analysis'||key==='puzzles');v.dataset.route=key;
   cleanup=ROUTES[key](v,param)||null;refreshChrome();closeSide();window.scrollTo(0,0);
 }
-function buildNav(){const due=dueCount();$('#nav').innerHTML=GROUPS.map(([g,items])=>`<div class="ng">${g}</div>`+items.map(([r,l,i])=>`<a href="#/${r}" data-r="${r}" title="${l}">${I[i]}<span>${l}</span>${r==='openings'&&due?`<i class="nb">${due}</i>`:''}</a>`).join('')).join('');}
+function buildNav(){
+  const due=dueCount();
+  $('#nav').innerHTML=GROUPS.map(([g,items])=>(g?'<div class="ng">'+g+'</div>':'')+items.map(([r,l,i])=>'<a href="#/'+r+'" data-r="'+r+'" title="'+l+'">'+I[i]+'<span>'+l+'</span>'+(r==='openings'&&due?'<i class="nb">'+due+'</i>':'')+'</a>').join('')).join('');
+}
 const openSide=()=>{$('#side').classList.add('open');$('#scrim').classList.add('on');};
 const closeSide=()=>{$('#side').classList.remove('open');$('#scrim').classList.remove('on');};
 function palette(){
@@ -56,12 +57,12 @@ function enterApp(){
 }
 let introCtl=null;
 function boot(){
-  applyTheme();applySide();buildNav();palette();$('#meAvatar').innerHTML=youAvatar;$('#bellIcon').innerHTML=I.bell;$('#sideCta .ci').innerHTML=I.swords.replace('<svg','<svg width="18" height="18"');$('#burger').innerHTML=I.menu;
+  applyTheme();applySide();buildNav();palette();$('#meAvatar').innerHTML=youAvatar;$('#topAvatar').innerHTML=youAvatar;$('#bellIcon').innerHTML=I.bell;$('#sideCta .ci').innerHTML=I.swords.replace('<svg','<svg width="18" height="18"');$('#burger').innerHTML=I.menu;
   $('#themeBtn').onclick=toggleTheme;$('#burger').onclick=openSide;$('#scrim').onclick=closeSide;$('#collapseBtn').onclick=toggleSide;$('#bellBtn').onclick=bell;$('#sndBtn').onclick=toggleSound;
   addEventListener('keydown',e=>{if(e.key==='Escape')closeSide();});
   addEventListener('hashchange',()=>{if(!$('#app').hidden)route();});store.on(refreshChrome);store.on(checkAch);refreshChrome();
   const intro=$('#intro');
-  const skip=sessionStorage.getItem('nexus.entered')||/[?&#]join=/.test(location.hash);
+  const skip=true; // Open directly on the dashboard, matching the supplied reference.
   const btn=$('#enterBtn');
   const go=()=>{sessionStorage.setItem('nexus.entered','1');enterApp();};
   if(skip){intro.remove();$('#app').hidden=false;route();getEngine();return;}
