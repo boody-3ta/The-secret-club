@@ -7,8 +7,10 @@ export function NexusHome(root){
   const games=(s.games||[]).slice(0,3);
   const unlocked=Object.keys(s.ach||{}).length;
   const total=s.wins+s.losses+s.draws;
-  const xp=s.xp||720;
+  const xp=s.xp||0;
   const xpPct=Math.max(0,Math.min(100,Math.round((xp%1000)/10)));
+  const ratingHist=s.ratingHist||[];
+  const ratingDelta=ratingHist.length>1?ratingHist[ratingHist.length-1].e-ratingHist[ratingHist.length-2].e:0;
   const rating=s.elo||1200;
   const level=rating>=1800?'Master':rating>=1600?'Expert':rating>=1400?'Knight':'Rookie';
   const safeGames=games.length?games.map(g=>`<div class="nx-game"><span class="nx-game-avatar">♟</span><span class="nx-game-name">${esc(g.opp||'Opponent')}</span><b class="${g.myRes===1?'win':g.myRes===0?'loss':'draw'}">${g.myRes===1?'♜ Win':g.myRes===0?'× Loss':'½ Draw'}</b><small>• ${ago(g.t)}</small></div>`).join(''):'<div class="nx-empty">Your recent matches will appear here. <a href="#/play">Play your first game</a>.</div>';
@@ -19,7 +21,7 @@ export function NexusHome(root){
       <div class="nx-backpieces">♟　♞　♟　♜　♟</div>
       <div class="nx-hero-copy"><div class="nx-crown">♛</div><div class="nx-rule"></div><h1>NEXUS</h1><p class="nx-subtitle">THE PRIVATE CHESS CLUB</p><p class="nx-motto">Think <i>·</i> Plan <i>·</i> Win</p><a class="nx-play-now" href="#/game">▶ <span>Play Now</span> <b>›</b></a></div>
       <div class="nx-king">♚</div>
-      <aside class="nx-rating"><div class="nx-rating-title">♛ &nbsp;Your Rating</div><div class="nx-rating-number">${rating} <small>▲ +12</small></div><div class="nx-xp"><i style="width:${xpPct}%"></i></div><p>${xp%1000} / 1000 XP</p><div class="nx-level"><b>♞</b><span>Level 1<strong>${level}</strong></span></div></aside>
+      <aside class="nx-rating"><div class="nx-rating-title">♛ &nbsp;Your Rating</div><div class="nx-rating-number">${rating} <small>${ratingDelta>0?`▲ +${ratingDelta}`:ratingDelta<0?`▼ ${ratingDelta}`:'—'}</small></div><div class="nx-xp"><i style="width:${xpPct}%"></i></div><p>${xp%1000} / 1000 XP</p><div class="nx-level"><b>♞</b><span>Level 1<strong>${level}</strong></span></div></aside>
     </section>
     <section class="nx-quick">
       <a class="nx-feature" href="#/play"><div class="nx-feature-art">♞ <small>♟</small></div><strong>Play vs Computer</strong><span>Challenge the AI</span><i>›</i></a>
