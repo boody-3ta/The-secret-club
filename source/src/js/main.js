@@ -5,6 +5,7 @@ import {getEngine} from './engine.js';
 import {sfx} from './sound.js';
 import {checkAch} from './achv.js';
 import {Home,PlaySetup,GameRoute,Ladder} from './views1.js';
+import {NexusHome} from './nexus-home.js';
 import {Puzzles,Academy,Analysis} from './views2.js';
 import {Friends,Profile,Settings,History} from './views3.js';
 import {Trainer,Vision,dueCount} from './views4.js';
@@ -14,7 +15,7 @@ const GROUPS=[['Play',[['home','Home','home'],['play','Play','chess'],['friends'
  ['You',[['history','History','hist'],['profile','Profile','profile'],['settings','Settings','settings']]]];
 const NAV=GROUPS.flatMap(g=>g[1]);
 const ALIAS={game:'play',ladder:'tournaments'};
-const ROUTES={openings:Trainer,vision:Vision,home:Home,play:PlaySetup,game:GameRoute,ladder:Ladder,tournaments:Ladder,puzzles:Puzzles,academy:Academy,analysis:Analysis,friends:Friends,profile:Profile,settings:Settings,history:History};
+const ROUTES={openings:Trainer,vision:Vision,home:NexusHome,play:PlaySetup,game:GameRoute,ladder:Ladder,tournaments:Ladder,puzzles:Puzzles,academy:Academy,analysis:Analysis,friends:Friends,profile:Profile,settings:Settings,history:History};
 let cleanup=null;
 const S=()=>store.get().settings;
 function applyTheme(){document.documentElement.dataset.theme=S().theme;$('#themeIcon').innerHTML=S().theme==='dark'?I.moon:I.sun;}
