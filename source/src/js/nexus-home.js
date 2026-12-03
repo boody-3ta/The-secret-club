@@ -19,7 +19,7 @@ export function NexusHome(root){
     <section class="nx-hero">
       <div class="nx-moon"></div><div class="nx-orbit nx-orbit-a"></div><div class="nx-orbit nx-orbit-b"></div>
       <div class="nx-backpieces">♟　♞　♟　♜　♟</div>
-      <div class="nx-hero-copy"><div class="nx-crown">♛</div><div class="nx-rule"></div><h1>NEXUS</h1><p class="nx-subtitle">THE PRIVATE CHESS CLUB</p><p class="nx-motto">Think <i>·</i> Plan <i>·</i> Win</p><a class="nx-play-now" href="#/game">▶ <span>Play Now</span> <b>›</b></a></div>
+      <div class="nx-hero-copy"><div class="nx-crown">♛</div><div class="nx-rule"></div><h1>NEXUS</h1><p class="nx-subtitle">THE PRIVATE CHESS CLUB</p><p class="nx-motto">Think <i>·</i> Plan <i>·</i> Win</p><a class="nx-play-now" href="#/play">▶ <span>Play Now</span> <b>›</b></a></div>
       <div class="nx-king">♚</div>
       <aside class="nx-rating"><div class="nx-rating-title">♛ &nbsp;Your Rating</div><div class="nx-rating-number">${rating} <small>${ratingDelta>0?`▲ +${ratingDelta}`:ratingDelta<0?`▼ ${ratingDelta}`:'—'}</small></div><div class="nx-xp"><i style="width:${xpPct}%"></i></div><p>${xp%1000} / 1000 XP</p><div class="nx-level"><b>♞</b><span>Level 1<strong>${level}</strong></span></div></aside>
     </section>
