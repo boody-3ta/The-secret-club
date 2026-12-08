@@ -34,6 +34,7 @@ export function Home(root){
   <a class="card wide3 ac ac2" href="#/profile"><div class="bgi" style="background-image:url(assets/img/ui/achv.webp)"></div><div class="tc">${I.medal}<div><b>Achievements</b><span>${unlocked} of ${ACHIEVEMENTS.length} unlocked</span></div></div></a>
   <section class="card acad2 acad3"><div class="bgi" style="background-image:url(assets/img/ui/academy.webp)"></div><div class="tc">${I.academy.replace('<svg','<svg class="aic"')}<b>Chess Academy</b><span>Lessons, tactics &amp; endgames</span><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn sm" href="#/academy">Start Learning ${A()}</a><a class="btn sm" href="#/vision">Vision trainer</a></div></div></section>
   </div>`;
+  const homeEl=root.querySelector('.home2');if(homeEl)['hero2','qp','opp2','strip','acad3','st2','ac2','prog','rec2'].forEach(c=>{const el=homeEl.querySelector('.'+c);if(el)homeEl.appendChild(el);});
   const quick=()=>{const c=BOTS.filter(b=>Math.abs(b.elo-s.elo)<=300);const b=c[Math.floor(Math.random()*c.length)]||near[0];startGame({mode:'bot',bot:b,color:Math.random()<.5?'w':'b',time:TIMES[4]});};
   $$('.qcard',root).forEach(b=>b.onclick=()=>{const a=b.dataset.a;if(a==='quick')quick();else if(a==='friend')location.hash='#/friends';else if(a==='analyze')location.hash='#/analysis';else location.hash='#/play';});
   $('#hNow',root).onclick=e=>{e.preventDefault();quick();};const ep=$('#emptyPlay',root);if(ep)ep.onclick=e=>{e.preventDefault();quick();};

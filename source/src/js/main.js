@@ -10,8 +10,8 @@ import {Friends,Profile,Settings,History} from './views3.js';
 import {Trainer,Vision,dueCount} from './views4.js';
 // Sidebar order per spec. `r` = route, `m` = highlighted for these routes too.
 const GROUPS=[['Play',[['home','Home','home'],['play','Play','chess'],['friends','Online','globe'],['tournaments','Tournaments','trophy']]],
- ['Learn',[['openings','Openings Coach','book'],['academy','Academy','academy'],['puzzles','Puzzles','puzzle'],['vision','Vision','eye'],['analysis','Analysis','analysis']]],
- ['You',[['history','History','hist'],['profile','Profile','profile'],['settings','Settings','settings']]]];
+ ['Learn',[['puzzles','Puzzles','puzzle'],['openings','Openings Coach','book'],['academy','Academy','academy'],['vision','Vision','eye'],['analysis','Analysis','analysis']]],
+ ['You',[['profile','Profile','profile'],['history','History','hist'],['settings','Settings','settings']]]];
 const NAV=GROUPS.flatMap(g=>g[1]);
 const ALIAS={game:'play',ladder:'tournaments'};
 const ROUTES={openings:Trainer,vision:Vision,home:Home,play:PlaySetup,game:GameRoute,ladder:Ladder,tournaments:Ladder,puzzles:Puzzles,academy:Academy,analysis:Analysis,friends:Friends,profile:Profile,settings:Settings,history:History};
