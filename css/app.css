@@ -307,3 +307,16 @@ textarea,input[type=text],select{width:100%;background:var(--card);border:1px so
 @media(max-width:1100px){.topcta{display:inline-flex}.setup{grid-template-columns:1fr}.setcard{position:static}.tg-l{flex:1 1 100%}.tpair{flex:1 1 220px}.sidecta{margin:6px 16px 8px}}
 @media(max-width:760px){.strip-g{grid-template-columns:1fr}.st2,.ac2,.acad3,.rec2{grid-column:span 12}.settabs{display:flex;overflow-x:auto;flex-wrap:nowrap;width:100%}.settabs button{flex:none}}
 .qp{display:flex;flex-direction:column}.qp .qgrid{flex:1}.qp .qcard{min-height:210px}.moves .mv-empty{grid-column:1/-1;padding:10px;color:var(--tx3)}.rec2 .empty{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+html:not([data-theme=light]){--tx3:#7d7d85}
+.view{background-image:radial-gradient(900px 480px at 88% -8%,rgba(217,178,90,.075),transparent 62%),radial-gradient(700px 420px at -6% 108%,rgba(106,168,255,.045),transparent 60%)}
+.ph{padding-bottom:18px;margin-bottom:24px;border-bottom:0;background:linear-gradient(90deg,rgba(217,178,90,.65),rgba(217,178,90,.12) 45%,transparent) left bottom/100% 1px no-repeat}
+.ph h2{color:var(--tx);font-family:Cinzel,Georgia,serif;font-size:clamp(26px,3.1vw,36px);letter-spacing:.03em;background:linear-gradient(180deg,#ffffff 0%,#e9cc8a 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.ph p{font-size:14.5px;line-height:1.6;max-width:70ch}
+.card{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;background-image:linear-gradient(180deg,rgba(255,255,255,.035),transparent 38%)}
+.card:hover{border-color:rgba(217,178,90,.32);box-shadow:var(--sh),0 12px 34px -16px rgba(217,178,90,.28)}
+a.card:hover,.botc:hover,.lcard:hover,.opc:hover,.qcard:hover,.tour:hover,.acad2:hover,.prof:hover,.setcard:hover{transform:translateY(-2px)}
+.botc:active,.lcard:active,.opc:active,.qcard:active,.tour:active,.acad2:active,.grow:active,.tli:active{transform:scale(.985)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+:lang(ar),[dir=rtl]{font-family:Inter,"Noto Sans Arabic","Noto Naskh Arabic","Segoe UI",Tahoma,sans-serif}
+@media(max-width:760px){.view{padding-inline:14px}.ph{margin-bottom:16px;padding-bottom:12px;gap:12px}.ph h2{font-size:25px}.ph p{font-size:13.5px}}
+@media(prefers-reduced-motion:reduce){.card,.botc,.lcard,.opc,.qcard,.tour,.acad2,.prof,.setcard,.grow,.tli{transition:none!important;transform:none!important}}
