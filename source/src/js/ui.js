@@ -2,7 +2,7 @@ import {store} from './store.js';
 export const $=(s,r=document)=>r.querySelector(s);
 export const $$=(s,r=document)=>[...r.querySelectorAll(s)];
 export function h(html){const t=document.createElement('template');t.innerHTML=html.trim();return t.content.firstElementChild;}
-const S=(p,extra='')=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" ${extra}>${p}</svg>`;
+const S=(p,extra='')=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ${extra}>${p}</svg>`;
 export const I={
  home:S('<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>'),
  chess:S('<path d="M8 21h9M9 21c0-4 2-5 2-8-2-1-4-3-4-6 0-3 3-5 6-5 0 3 3 3 3 8s-3 6-3 11"/>'),
@@ -71,4 +71,19 @@ Object.assign(I,{
  check:S('<path d="M5 12l5 5 9-10"/>'),
  info:S('<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>'),
  trash:S('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>'),
+});
+const A='fill="currentColor" fill-opacity=".18"';
+Object.assign(I,{
+ home:S(`<path d="M3.5 10.5L12 3.5l8.5 7V20a1 1 0 01-1 1h-4.5v-6h-6v6H4.5a1 1 0 01-1-1z" ${A}/>`),
+ chess:S(`<circle cx="12" cy="6.2" r="2.9" ${A}/><path d="M9.4 10.2h5.2c0 2.3 2.7 3.3 2.7 6.3H6.7c0-3 2.7-4 2.7-6.3z" ${A}/><path d="M5 20.5h14M8 17h8"/>`),
+ online:S(`<circle cx="12" cy="12" r="9" ${A}/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M4.6 7.5h14.8M4.6 16.5h14.8"/>`),
+ trophy:S(`<path d="M7 4h10v5a5 5 0 01-10 0z" ${A}/><path d="M7 6H3.5c0 3.5 1.5 5 3.5 5M17 6h3.5c0 3.5-1.5 5-3.5 5M12 14v4M8 21h8M9 18h6"/>`),
+ book:S(`<path d="M3 5.5c2.2-1 5.2-1 8.5.6v13c-3.3-1.6-6.3-1.6-8.5-.6z" ${A}/><path d="M21 5.5c-2.2-1-5.2-1-8.5.6v13c3.3-1.6 6.3-1.6 8.5-.6z"/>`),
+ academy:S(`<path d="M12 4L2 9l10 5 10-5z" ${A}/><path d="M6 11.2V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.8"/><path d="M22 9v6"/>`),
+ puzzle:S(`<path d="M10 3h4v3a2 2 0 104 0h3v5h-3a2 2 0 100 4h3v5h-5v-3a2 2 0 10-4 0v3H4v-5h3a2 2 0 100-4H4V6h6z" ${A}/>`),
+ eye:S(`<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" ${A}/><circle cx="12" cy="12" r="3.2" fill="currentColor" fill-opacity=".55"/>`),
+ analysis:S(`<rect x="3" y="12" width="4" height="8" rx="1" ${A}/><rect x="10" y="4" width="4" height="16" rx="1" ${A}/><rect x="17" y="8" width="4" height="12" rx="1" ${A}/><path d="M2 21h20"/>`),
+ hist:S(`<circle cx="12" cy="12" r="9" ${A}/><path d="M3.5 12a8.5 8.5 0 102.5-6"/><path d="M3.5 4.5V9H8"/><path d="M12 7.5V12l3 2"/>`),
+ profile:S(`<circle cx="12" cy="8" r="4" ${A}/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z" ${A}/>`),
+ settings:S(`<circle cx="12" cy="12" r="3" ${A}/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/>`),
 });

@@ -324,3 +324,51 @@ html[data-theme=light] .ph h2{background:linear-gradient(180deg,#1c3a33 0%,#3559
 :lang(ar) .ph h2,[dir=rtl] .ph h2{background-image:linear-gradient(180deg,#ffffff 0%,#8fe9d6 100%)}
 html[data-theme=light] .opc{color:#f1f7f5}
 html[data-theme=light] .opc small{color:#c9dcd6}
+:root{--r:16px;--tile:rgba(95,224,200,.1);--tile-on:rgba(95,224,200,.2);--ring:0 0 0 1px rgba(95,224,200,.1);--sh:0 14px 40px -14px rgba(0,0,0,.65),0 1px 0 rgba(255,255,255,.04) inset}
+[data-theme=light]{--sh:0 14px 36px -16px rgba(53,89,77,.25),0 1px 0 rgba(255,255,255,.7) inset;--tile:rgba(47,166,138,.12);--tile-on:rgba(47,166,138,.22)}
+body{background:radial-gradient(1100px 640px at 104% -12%,rgba(95,224,200,.07),transparent 60%),radial-gradient(900px 560px at -12% 112%,rgba(165,201,255,.05),transparent 62%),var(--bg);background-attachment:fixed;font-size:14.5px;line-height:1.5}
+[data-theme=light] body{background:radial-gradient(1100px 640px at 104% -12%,rgba(47,166,138,.13),transparent 60%),radial-gradient(900px 560px at -12% 112%,rgba(79,134,184,.1),transparent 62%),var(--bg)}
+.side{padding:22px 14px 18px;background:linear-gradient(180deg,rgba(95,224,200,.06),transparent 26%),var(--bg);border-right:1px solid var(--line)}
+[data-theme=light] .side{background:linear-gradient(180deg,rgba(255,255,255,.7),transparent 30%),var(--bg)}
+.logo small{letter-spacing:.3em;color:var(--tx3)}
+.me{margin:18px 0 14px}
+.me-name{font-weight:600}
+.sidecta{border-radius:14px;box-shadow:0 10px 26px -12px rgba(95,224,200,.55)}
+.nav{gap:3px}
+.nav a{gap:12px;padding:8px 12px 8px 9px;border-radius:14px;font-size:14.5px;font-weight:500;letter-spacing:.005em}
+.nav a svg{width:20px;height:20px;padding:6px;box-sizing:content-box;border-radius:10px;background:rgba(255,255,255,.035);transition:background .2s,color .2s;stroke-width:1.8}
+.nav a:hover svg{background:var(--tile)}
+.nav a.on{background:linear-gradient(180deg,rgba(95,224,200,.16),rgba(95,224,200,.04));border-color:rgba(95,224,200,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 8px 22px -14px rgba(95,224,200,.6)}
+.nav a.on svg{background:var(--tile-on);color:var(--acc)}
+.nav .ng{font-size:10.5px;letter-spacing:.2em;color:var(--tx3);padding:18px 12px 6px;font-weight:600}
+.nav .ng:first-child{padding-top:4px}
+.side-foot{padding-top:16px}
+.top{padding:20px 30px 0;gap:14px;align-items:center}
+.search{border-radius:14px;padding:11px 14px;background:var(--card);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:var(--ring),0 10px 26px -18px rgba(0,0,0,.7)}
+.search:hover{border-color:var(--line2)}
+.top-right{gap:8px;align-items:center}
+.chip{border-radius:13px;padding:8px 13px;font-size:14.5px;background:var(--card);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:var(--ring)}
+.chip.ib{border-radius:13px}
+.view{padding:22px 30px 48px}
+.ph{align-items:flex-end;margin-bottom:24px;padding-bottom:18px;gap:14px 18px}
+.ph h2{font-size:clamp(26px,2.9vw,34px);line-height:1.15}
+.ph p{font-size:14.5px;color:var(--tx2)}
+.card{border-radius:var(--r);border-color:var(--line);box-shadow:var(--sh)}
+.card:hover{border-color:var(--line2)}
+.btn{border-radius:12px;padding:10px 20px;font-weight:600;letter-spacing:.01em}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn.gold{border-radius:12px;box-shadow:0 10px 24px -10px rgba(95,224,200,.6),0 0 0 1px rgba(191,245,233,.4) inset}
+.seg{border-radius:13px;padding:4px}
+.seg button{border-radius:10px;padding:8px 16px}
+.pills button{border-radius:11px}
+.tabs [data-t].on{font-weight:600}
+.topcta{border-radius:12px}
+.strip-h h3{font-size:19px}
+.qcard{border-radius:18px}
+.qcard:hover{border-color:rgba(95,224,200,.45)}
+.ng,.tabs [data-t],.pills button,.seg button{letter-spacing:.01em}
+@media(max-width:1100px){.top{padding:14px 16px 0;flex-wrap:wrap}.search{flex:1 1 100%;order:3}.top-right{margin-left:0}.view{padding:18px 16px 40px}}
+@media(max-width:760px){.top{padding:12px 12px 0;gap:10px}.top-right{gap:6px}.chip{padding:7px 10px;font-size:13.5px}.chip.ib{padding:7px 9px}.view{padding:16px 12px 36px}.ph{margin-bottom:18px;padding-bottom:14px}.ph h2{font-size:24px}.ph p{font-size:13.5px}.card.pad{padding:16px 16px}}
+.nav a{gap:10px;padding:8px 10px 8px 8px}
+.nav a span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
